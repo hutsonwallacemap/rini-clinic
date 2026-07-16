@@ -13,7 +13,7 @@ const featureIcons = [<IconShield/>, <IconHeart/>, <IconAward/>, <IconUsers/>];
 
 /* 3D-style dental images */
 const heroImg = 'https://images.unsplash.com/photo-1629909615184-74f495363b67?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80';
-const aboutImg = 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+const aboutImg = 'https://images.unsplash.com/photo-1598256989800-fea5f6c8c9a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 const techImg = 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
 export default function Home() {

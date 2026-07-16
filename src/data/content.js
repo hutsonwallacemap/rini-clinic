@@ -35,37 +35,37 @@ const content = {
       id: "dental-implants",
       title: "Dental Implants",
       description: "Restore your smile and chewing strength with expert implant treatments that look and feel completely natural.",
-      image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
     },
     {
       id: "smile-makeover",
       title: "Smile Makeover",
       description: "Smile Makeovers using cosmetic dentistry including veneers, crowns, and precise alignment for a flawless appearance.",
-      image: "https://images.unsplash.com/photo-1598256989800-fea5f6c8c9a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1522845015757-50bce04d5316?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
     },
     {
       id: "teeth-whitening",
       title: "Teeth Whitening",
       description: "Teeth discolouration is a common problem. Unveil a luminous, bright smile with our clinical-grade cosmetic whitening.",
-      image: "https://images.unsplash.com/photo-1599557451421-4f107dbb3cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
     },
     {
       id: "root-canal",
       title: "Root Canal Treatment",
       description: "Save Your Natural Tooth with Expert Care. Experience painless root canal treatment at Rini Dental Care.",
-      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
     },
     {
       id: "oral-surgery",
       title: "Dental Surgeries",
       description: "Regain your oral health, comfort, and confidence with advanced and precise surgical interventions.",
-      image: "https://images.unsplash.com/photo-1588776813677-77f33d7ba5cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
     },
     {
       id: "denture-care",
       title: "Denture Care Center",
       description: "Masterfully crafted dentures designed for an immaculate fit. Reclaim your confidence to speak, smile, and dine.",
-      image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
     }
   ],
   testimonials: [

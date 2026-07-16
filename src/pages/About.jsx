@@ -10,7 +10,7 @@ const IconUsers = () => <svg width="28" height="28" viewBox="0 0 24 24" fill="no
 const featureIcons = [<IconShield/>, <IconHeart/>, <IconAward/>, <IconUsers/>];
 
 const clinicImg = 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
-const teamImg = 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+const teamImg = 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
 export default function About() {
   return (
