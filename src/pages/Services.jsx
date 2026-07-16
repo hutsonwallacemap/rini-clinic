@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import content from '../data/content';
 
 export default function Services() {
+  useEffect(() => {
+    document.title = "Treatments | Rini Dental Care | Premium Dentistry Sri Vijaya Puram";
+  }, []);
+
   return (
     <div>
       {/* ═══ PAGE HEADER ═══ */}
       <div className="page-hero">
         <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Dental Treatments" className="hero-bg" />
         <div className="hero-gradient" />
-        <div style={{ position: 'relative', zIndex: 2, color: '#fff' }}>
+        <div style={{ position: 'relative', zIndex: 2, color: '#fff' }} className="fade-in-up">
           <div className="label" style={{ color: '#fff', justifyContent: 'center' }}>
             <span style={{ background: '#fff' }}></span>
             Our Expertise
@@ -20,7 +24,7 @@ export default function Services() {
 
       {/* ═══ ALL SERVICES ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="text-center" style={{ marginBottom: 'var(--sp-xl)' }}>
             <h2 className="h2">Comprehensive Dental <span style={{ color: 'var(--clr-accent)' }}>Services</span></h2>
             <p className="subtitle mx-auto" style={{ marginTop: '.75rem' }}>
@@ -60,7 +64,7 @@ export default function Services() {
         padding: 'var(--sp-xl) 0',
         textAlign: 'center',
       }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <h2 className="h2" style={{ color: '#fff', marginBottom: 'var(--sp-sm)' }}>Not Sure Which Treatment You Need?</h2>
           <p style={{ color: 'rgba(255,255,255,.7)', fontSize: '1.05rem', maxWidth: 500, margin: '0 auto var(--sp-lg)' }}>
             Talk to our experts — we'll guide you to the perfect solution for your smile.

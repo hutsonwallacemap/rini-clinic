@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import content from '../data/content';
 
@@ -16,7 +16,42 @@ const heroImg = 'https://images.unsplash.com/photo-1629909615184-74f495363b67?ix
 const aboutImg = 'https://images.unsplash.com/photo-1598256989800-fea5f6c8c9a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 const techImg = 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
+/* ── Live Rolling Counter Component ── */
+function AnimatedCounter({ value, suffix = '', duration = 1500 }) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    let start = 0;
+    const end = parseFloat(value);
+    if (isNaN(end)) {
+      setCount(value);
+      return;
+    }
+    const isDecimal = value.toString().includes('.');
+    const totalSteps = 40;
+    const stepTime = duration / totalSteps;
+    const stepIncrement = end / totalSteps;
+    
+    let currentStep = 0;
+    const timer = setInterval(() => {
+      currentStep++;
+      if (currentStep >= totalSteps) {
+        setCount(end);
+        clearInterval(timer);
+      } else {
+        const nextValue = stepIncrement * currentStep;
+        setCount(isDecimal ? parseFloat(nextValue.toFixed(1)) : Math.round(nextValue));
+      }
+    }, stepTime);
+    return () => clearInterval(timer);
+  }, [value, duration]);
+  return <span>{count}{suffix}</span>;
+}
+
 export default function Home() {
+  useEffect(() => {
+    document.title = "Rini Dental Care | Premium Dentistry in Sri Vijaya Puram";
+  }, []);
+
   return (
     <div>
       {/* ═══ HERO ═══ */}
@@ -24,17 +59,17 @@ export default function Home() {
         <img src={heroImg} alt="Modern Dental Clinic" className="hero-bg" />
         <div className="hero-gradient" />
         <div className="container" style={{ position: 'relative', zIndex: 2, padding: 'var(--sp-2xl) var(--sp-md)' }}>
-          <div className="hero-content">
+          <div className="hero-content fade-in-up">
             <div className="label" style={{ color: '#fff' }}>
               <span style={{ background: '#fff' }}></span>
               Welcome to Rini Dental Care
             </div>
-            <h1 className="h1" style={{ marginBottom: 'var(--sp-md)' }}>
+            <h1 className="h1" style={{ color: '#fff', marginBottom: 'var(--sp-md)' }}>
               Your Smile Deserves<br/>
               <span style={{ color: 'var(--clr-accent)' }}>World-Class</span> Care
             </h1>
             <p style={{ color: 'rgba(255,255,255,.75)', fontSize: '1.1rem', lineHeight: 1.8, maxWidth: 520, marginBottom: 'var(--sp-lg)' }}>
-              Premium dental treatments using state-of-the-art technology in the heart of Sri Vijaya Puram, Andaman & Nicobar Islands.
+              Premium dental treatments using state-of-the-art technology in the heart of Sri Vijaya Puram, Andaman & Nicobar Islands. Led by our expert young lady dentist.
             </p>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               <a href="https://wa.me/918900939496?text=Hello%20Rini%20Dental%20Care%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
@@ -51,16 +86,18 @@ export default function Home() {
       </section>
 
       {/* ═══ STATS BAR ═══ */}
-      <div className="container">
+      <div className="container fade-in-up delay-1">
         <div className="stats-bar">
           {[
             { num: '5.0', label: 'Google Rating' },
-            { num: '16+', label: 'Happy Reviews' },
-            { num: '6+', label: 'Treatments' },
-            { num: '6 Days', label: 'A Week Open' },
+            { num: '16', suffix: '+', label: 'Happy Reviews' },
+            { num: '6', suffix: '+', label: 'Treatments' },
+            { num: '6', suffix: ' Days', label: 'A Week Open' },
           ].map((s, i) => (
             <div key={i} className="stat-item">
-              <div className="stat-number">{s.num}</div>
+              <div className="stat-number">
+                <AnimatedCounter value={s.num} suffix={s.suffix} />
+              </div>
               <div className="stat-label">{s.label}</div>
             </div>
           ))}
@@ -69,7 +106,7 @@ export default function Home() {
 
       {/* ═══ ABOUT SECTION ═══ */}
       <section className="section" style={{ background: '#fff' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="grid grid-2" style={{ alignItems: 'center', gap: '4rem' }}>
             <div>
               <div className="label">About Our Practice</div>
@@ -103,7 +140,7 @@ export default function Home() {
 
       {/* ═══ SERVICES ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="text-center" style={{ marginBottom: 'var(--sp-xl)' }}>
             <div className="label mx-auto" style={{ justifyContent: 'center' }}>Our Expertise</div>
             <h2 className="h2">Premium Dental <span style={{ color: 'var(--clr-accent)' }}>Treatments</span></h2>
@@ -138,7 +175,7 @@ export default function Home() {
 
       {/* ═══ WHY CHOOSE US ═══ */}
       <section className="section" style={{ background: '#fff' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="grid grid-2" style={{ alignItems: 'center', gap: '4rem' }}>
             <div style={{ position: 'relative' }}>
               <img src={techImg} alt="Advanced Dental Technology" style={{ borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-lg)' }} />
@@ -168,7 +205,7 @@ export default function Home() {
 
       {/* ═══ TESTIMONIALS ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="text-center" style={{ marginBottom: 'var(--sp-xl)' }}>
             <div className="label mx-auto" style={{ justifyContent: 'center' }}>Patient Reviews</div>
             <h2 className="h2">What Our <span style={{ color: 'var(--clr-accent)' }}>Patients Say</span></h2>
@@ -205,7 +242,7 @@ export default function Home() {
         padding: 'var(--sp-2xl) 0',
         textAlign: 'center',
       }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <h2 className="h2" style={{ color: '#fff', marginBottom: 'var(--sp-sm)' }}>
             Ready for Your Best Smile?
           </h2>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import content from '../data/content';
 
@@ -13,13 +13,17 @@ const clinicImg = 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?
 const teamImg = 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
 export default function About() {
+  useEffect(() => {
+    document.title = "About Us | Rini Dental Care | Premium Dentistry Sri Vijaya Puram";
+  }, []);
+
   return (
     <div>
       {/* ═══ PAGE HEADER ═══ */}
       <div className="page-hero">
         <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="About Us" className="hero-bg" />
         <div className="hero-gradient" />
-        <div style={{ position: 'relative', zIndex: 2, color: '#fff' }}>
+        <div style={{ position: 'relative', zIndex: 2, color: '#fff' }} className="fade-in-up">
           <div className="label" style={{ color: '#fff', justifyContent: 'center' }}>
             <span style={{ background: '#fff' }}></span>
             Our Story
@@ -30,7 +34,7 @@ export default function About() {
 
       {/* ═══ STORY ═══ */}
       <section className="section" style={{ background: '#fff' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="grid grid-2" style={{ alignItems: 'center', gap: '4rem' }}>
             <div>
               <div className="label">Our Mission</div>
@@ -59,7 +63,7 @@ export default function About() {
 
       {/* ═══ VALUES ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="text-center" style={{ marginBottom: 'var(--sp-xl)' }}>
             <div className="label mx-auto" style={{ justifyContent: 'center' }}>Our Values</div>
             <h2 className="h2">Why Patients <span style={{ color: 'var(--clr-accent)' }}>Choose Us</span></h2>
@@ -84,7 +88,7 @@ export default function About() {
 
       {/* ═══ TEAM IMAGE ═══ */}
       <section className="section" style={{ background: '#fff' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="grid grid-2" style={{ alignItems: 'center', gap: '4rem' }}>
             <div style={{ position: 'relative' }}>
               <img src={teamImg} alt="Our Team" style={{ borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-lg)' }} />

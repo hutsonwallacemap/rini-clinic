@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import content from '../data/content';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', service: '' });
   const c = content.contact;
+
+  useEffect(() => {
+    document.title = "Contact Us | Rini Dental Care | Premium Dentistry Sri Vijaya Puram";
+  }, []);
 
   const handleWhatsApp = (e) => {
     e.preventDefault();
@@ -17,7 +21,7 @@ export default function Contact() {
       <div className="page-hero">
         <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Contact Us" className="hero-bg" />
         <div className="hero-gradient" />
-        <div style={{ position: 'relative', zIndex: 2, color: '#fff' }}>
+        <div style={{ position: 'relative', zIndex: 2, color: '#fff' }} className="fade-in-up">
           <div className="label" style={{ color: '#fff', justifyContent: 'center' }}>
             <span style={{ background: '#fff' }}></span>
             Get in Touch
@@ -28,7 +32,7 @@ export default function Contact() {
 
       {/* ═══ CONTACT GRID ═══ */}
       <section className="section" style={{ background: '#fff' }}>
-        <div className="container">
+        <div className="container fade-in-up">
           <div className="grid grid-2" style={{ gap: '4rem' }}>
             {/* Left — Info */}
             <div>

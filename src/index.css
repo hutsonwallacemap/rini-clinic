@@ -399,6 +399,10 @@ a { text-decoration: none; color: inherit; }
    FLOATING ACTION BUTTONS
    ═══════════════════════════════════════════════════════════════════ */
 
+/* ═══════════════════════════════════════════════════════════════════
+   FLOATING ACTION BUTTONS
+   ═══════════════════════════════════════════════════════════════════ */
+
 .fab-group {
   position: fixed;
   bottom: 24px;
@@ -420,11 +424,53 @@ a { text-decoration: none; color: inherit; }
   transition: var(--transition);
   border: none;
   cursor: pointer;
+  animation: pulse-glow 2.5s infinite;
 }
-.fab:hover { transform: scale(1.1); }
-.fab:active { transform: scale(.95); box-shadow: 0 0 0 3px var(--clr-orange); }
-.fab-whatsapp { background: #25D366; }
-.fab-call { background: var(--clr-accent); }
+.fab:hover {
+  transform: scale(1.1) translateY(-3px);
+  animation-play-state: paused;
+}
+.fab:active {
+  transform: scale(.95);
+  box-shadow: 0 0 0 3px var(--clr-orange);
+}
+.fab-whatsapp {
+  background: #25D366;
+  box-shadow: 0 4px 16px rgba(37,211,102,.4);
+}
+.fab-call {
+  background: var(--clr-accent);
+  box-shadow: 0 4px 16px rgba(14,165,233,.4);
+  animation-delay: 1.25s;
+}
+
+/* ── Glow / Pulse Animation ── */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14,165,233, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(14,165,233, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14,165,233, 0);
+  }
+}
+
+.fab-whatsapp {
+  animation-name: pulse-glow-wa;
+}
+@keyframes pulse-glow-wa {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37,211,102, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37,211,102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37,211,102, 0);
+  }
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    FORM
@@ -457,10 +503,49 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   CLICK ANIMATION (Orange)
+   3D TILT EFFECT & MICRO-INTERACTIONS
    ═══════════════════════════════════════════════════════════════════ */
 
-a:active, button:active {
+.card {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease, border-color 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-10px) rotateX(1.5deg) rotateY(1.5deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border-color: rgba(14,165,233, 0.15);
+}
+.card-body {
+  transform: translateZ(10px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   TRANSITION / ANIMATION UTILITIES
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+
+/* Click Interaction feedback */
+a:active, button:active, .btn:active {
   color: var(--clr-orange) !important;
 }
 
