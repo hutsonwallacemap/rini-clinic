@@ -23,40 +23,40 @@ export default function Navbar() {
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   const navBg = scrolled
-    ? 'rgba(11,36,71,.97)'
+    ? 'rgba(255, 255, 255, 0.7)'
     : 'transparent';
 
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
       background: navBg,
-      backdropFilter: scrolled ? 'blur(12px)' : 'none',
-      transition: 'all .35s ease',
-      borderBottom: scrolled ? '1px solid rgba(255,255,255,.08)' : 'none',
+      backdropFilter: scrolled ? 'blur(24px)' : 'none',
+      WebkitBackdropFilter: scrolled ? 'blur(24px)' : 'none',
+      transition: 'all .5s cubic-bezier(0.16, 1, 0.3, 1)',
+      borderBottom: scrolled ? '1px solid rgba(0,0,0,0.05)' : 'none',
     }}>
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.5rem' }}>
         {/* Logo */}
         <Link to="/" style={{ display: 'flex', flexDirection: 'column' }}>
           <span style={{
-            fontFamily: 'var(--ff-heading)', fontSize: '1.35rem', fontWeight: 700,
-            color: '#fff', letterSpacing: '1px', lineHeight: 1.1,
-          }}>RINI DENTAL CARE</span>
+            fontFamily: 'var(--ff-heading)', fontSize: '1.25rem', fontWeight: 600,
+            color: scrolled ? 'var(--clr-heading)' : 'rgba(255,255,255,0.9)', letterSpacing: '-0.02em', lineHeight: 1.1,
+            transition: 'color 0.3s ease'
+          }}>RINI DENTAL</span>
           <span style={{
             fontSize: '.65rem', letterSpacing: '4px', textTransform: 'uppercase',
             color: 'var(--clr-accent)', fontWeight: 600,
-          }}>Premium Dentistry</span>
+          }}>Premium Care</span>
         </Link>
 
         {/* Desktop Links */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem' }}>
           {links.map(l => (
             <Link key={l.path} to={l.path} style={{
-              color: pathname === l.path ? 'var(--clr-accent)' : 'rgba(255,255,255,.85)',
-              fontWeight: pathname === l.path ? 700 : 500,
-              fontSize: '.88rem', textTransform: 'uppercase', letterSpacing: '1.5px',
+              color: pathname === l.path ? 'var(--clr-accent)' : (scrolled ? 'var(--clr-text)' : 'rgba(255,255,255,.9)'),
+              fontWeight: pathname === l.path ? 600 : 500,
+              fontSize: '.9rem', letterSpacing: '0.5px',
               transition: 'color .25s ease',
-              borderBottom: pathname === l.path ? '2px solid var(--clr-accent)' : '2px solid transparent',
-              paddingBottom: '4px',
             }}>
               {l.label}
             </Link>
