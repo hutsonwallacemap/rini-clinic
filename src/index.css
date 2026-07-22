@@ -59,12 +59,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  cursor: none;
 }
 
 img { display: block; max-width: 100%; border-radius: var(--radius); }
-a { text-decoration: none; color: inherit; cursor: none; }
-button { cursor: none; font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
 
 /* ═══════════════════════════════════════════════════════════════════
    CLICK FEEDBACK ANIMATIONS & ORANGE HIGHLIGHTS
@@ -74,49 +73,6 @@ a:active, button:active, .btn:active, .card:active {
   color: var(--clr-orange) !important;
   box-shadow: 0 0 0 4px rgba(255, 149, 0, 0.4) !important;
   transition: transform 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   CUSTOM CURSOR
-   ═══════════════════════════════════════════════════════════════════ */
-.cursor-dot {
-  position: fixed;
-  top: 0; left: 0;
-  width: 8px; height: 8px;
-  background: var(--clr-accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, background-color 0.2s;
-  box-shadow: 0 0 10px var(--clr-accent);
-}
-
-.cursor-outline {
-  position: fixed;
-  top: 0; left: 0;
-  width: 40px; height: 40px;
-  border: 1px solid rgba(0, 122, 255, 0.4);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.12s ease-out, width 0.2s, height 0.2s, border-color 0.2s;
-}
-
-body:has(a:hover) .cursor-dot, 
-body:has(button:hover) .cursor-dot {
-  width: 36px;
-  height: 36px;
-  background: rgba(255, 149, 0, 0.25);
-  box-shadow: 0 0 15px rgba(255, 149, 0, 0.4);
-}
-body:has(a:hover) .cursor-outline, 
-body:has(button:hover) .cursor-outline {
-  width: 56px;
-  height: 56px;
-  border-color: var(--clr-orange);
-  transform: translate(-50%, -50%) scale(1.1);
 }
 
 /* ═══════════════════════════════════════════════════════════════════

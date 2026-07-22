@@ -8,34 +8,8 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 
 function App() {
-  useEffect(() => {
-    const dot = document.querySelector('.cursor-dot');
-    const outline = document.querySelector('.cursor-outline');
-
-    const moveCursor = (e) => {
-      const posX = e.clientX;
-      const posY = e.clientY;
-      
-      if (dot) {
-        dot.style.left = `${posX}px`;
-        dot.style.top = `${posY}px`;
-      }
-      if (outline) {
-        outline.animate({
-          left: `${posX}px`,
-          top: `${posY}px`
-        }, { duration: 150, fill: "forwards" });
-      }
-    };
-    
-    window.addEventListener('mousemove', moveCursor);
-    return () => window.removeEventListener('mousemove', moveCursor);
-  }, []);
-
   return (
     <Router>
-      <div className="cursor-dot"></div>
-      <div className="cursor-outline"></div>
       <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <Navbar />
         <main style={{ flex: 1 }}>
