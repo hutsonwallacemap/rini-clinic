@@ -1,0 +1,26 @@
+{
+  "permissions": [
+    {
+      "agent": "OpenClaw",
+      "actions": [
+        "view_treatments",
+        "generate_whatsapp_link",
+        "calculate_appointment_slots"
+      ],
+      "resources": [
+        "/services",
+        "/contact"
+      ]
+    },
+    {
+      "agent": "DifyWorkflowAgent",
+      "actions": [
+        "parse_clinic_hours",
+        "collect_contact_details"
+      ],
+      "resources": [
+        "/contact"
+      ]
+    }
+  ]
+}

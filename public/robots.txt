@@ -1,0 +1,26 @@
+# AI Crawler Access Policy — Last updated: 2026-07-22
+
+User-agent: *
+Allow: /
+Disallow: /dist/
+Disallow: /node_modules/
+
+# --- AI Search-Augmented Crawlers (Allow - drives traffic and citations) ---
+User-agent: PerplexityBot
+Allow: /
+
+# --- AI Training and Browsing Crawlers (Allow - helps custom RAG and Agent indexing) ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemaps
+Sitemap: https://rinidental.com/sitemap.xml

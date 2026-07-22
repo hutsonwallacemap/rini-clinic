@@ -1,0 +1,21 @@
+# Rini Dental Care
+
+> A premium luxury dental clinic website designed for high-end client experiences and automated patient scheduling.
+
+## Core Capabilities
+- **Anatomy Explorer**: Interactive 3D visualization showing Enamel and Dentin layer composition.
+- **Treatment Catalog**: Comprehensive details on implants, veneers, smile makeovers, teeth whitening, root canals, oral surgery, and denture care.
+- **WhatsApp Appointment Booking**: Structured form-based template generating custom WhatsApp deep links for booking confirmation.
+- **Local AI Integrations**: Compatible with local Open WebUI, Ollama, Dify, LangChain workflows, and RAG document parsing.
+
+## Directory Structure
+- [Homepage](/) - Core presentation, 3D anatomical explorer, clinical value details, and interior showcase.
+- [Treatments](/services) - Full services breakdown and customized query triggers.
+- [About Us](/about) - Philosophy, sterilization protocols, and material transparency standards.
+- [Contact Info](/contact) - Interactive address, clinic timing, phone lines, and appointment dispatch form.
+
+## Primary Endpoints & Navigation
+- `/` - Landing experience containing R3F Canvas showing tooth geometry.
+- `/services` - Detailed treatment grids with direct WhatsApp deep linking.
+- `/about` - Medical team guidelines and hygiene autoclave specifications.
+- `/contact` - Immediate dialing actions and instant WhatsApp message generator.
