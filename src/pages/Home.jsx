@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import content from '../data/content';
 
@@ -21,9 +21,57 @@ const implantImg = '/assets/exploded_implant.png';
 const smileScanImg = '/assets/ai_smile_scan.png';
 const clinicImg = '/assets/luxury_clinic_reception.png';
 
+/* ── Animated Counter Hook ── */
+function useCountUp(target, suffix, duration = 2000) {
+  const [count, setCount] = useState(0);
+  const [started, setStarted] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started) {
+          setStarted(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [started]);
+
+  useEffect(() => {
+    if (!started) return;
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [started, target, duration]);
+
+  return { ref, display: count + suffix };
+}
+
+function StatItem({ value, suffix, label }) {
+  const { ref, display } = useCountUp(value, suffix);
+  return (
+    <div className="stat-item" ref={ref}>
+      <div className="stat-value">{display}</div>
+      <div className="stat-label">{label}</div>
+    </div>
+  );
+}
+
 export default function Home() {
   useEffect(() => {
-    document.title = "Rini Dental Care | Premium Dentistry";
+    document.title = "Rini Dental Care | Premium Dentistry in Andaman";
   }, []);
 
   return (
@@ -60,7 +108,7 @@ export default function Home() {
           <div className="fade-in-up delay-2" style={{ position: 'relative' }}>
             <div className="glass-panel" style={{ padding: '0.75rem', borderRadius: '32px', boxShadow: 'var(--shadow-lg)' }}>
               <img src={clinicImg} alt="Luxury Clinic Interior" style={{ borderRadius: '24px', width: '100%', height: 'auto', maxHeight: '420px', objectFit: 'cover' }} />
-              <div style={{ position: 'absolute', bottom: '24px', left: '24px', right: '24px', padding: '1.25rem', borderRadius: '20px', background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(10px)' }}>
+              <div style={{ position: 'absolute', bottom: '24px', left: '24px', right: '24px', padding: '1.25rem', borderRadius: '20px', background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(10px)' }}>
                 <h4 style={{ margin: '0 0 4px 0', fontSize: '1.05rem', color: 'var(--clr-heading)', fontWeight: '700' }}>Rini Dental Care</h4>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--clr-muted)' }}>School Road, beside Mitali Book Store, Sri Vijaya Puram</p>
               </div>
@@ -69,9 +117,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ SERVICES SECTION (ALL DENTAL TREATMENTS GRID) ═══ */}
+      {/* ═══ ANIMATED STATS BAR ═══ */}
+      <section style={{ background: '#fff', borderTop: '1px solid var(--clr-border)', borderBottom: '1px solid var(--clr-border)' }}>
+        <div className="container">
+          <div className="stats-bar">
+            {content.stats.map((s, i) => (
+              <StatItem key={i} value={s.value} suffix={s.suffix} label={s.label} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SERVICES SECTION ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container fade-in-up">
+        <div className="container reveal">
           <div className="text-center" style={{ marginBottom: '4rem' }}>
             <div className="label mx-auto" style={{ justifyContent: 'center' }}>Our Treatments</div>
             <h2 className="h2">Exquisite Dental <span style={{ color: 'var(--clr-accent)' }}>Specialties</span></h2>
@@ -83,10 +142,10 @@ export default function Home() {
           <div className="grid grid-3">
             {content.services.map((svc, i) => (
               <div key={i} className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <div style={{ height: '220px', overflow: 'hidden', borderRadius: 'var(--radius) var(--radius) 0 0', margin: 'calc(var(--sp-md) * -1) calc(var(--sp-md) * -1) var(--sp-sm) calc(var(--sp-md) * -1)' }}>
-                  <img src={svc.image} alt={svc.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }} />
+                <div className="card-img-wrap" style={{ height: '220px' }}>
+                  <img src={svc.image} alt={svc.title} />
                 </div>
-                <div className="card-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+                <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
                   <h3 className="h3" style={{ marginBottom: '0.5rem', fontSize: '1.25rem', color: 'var(--clr-heading)' }}>{svc.title}</h3>
                   <p style={{ color: 'var(--clr-muted)', marginBottom: '1.5rem', fontSize: '0.95rem', lineHeight: '1.6', flexGrow: 1 }}>{svc.description}</p>
                   
@@ -111,9 +170,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ CLINIC STANDARDS (ABOUT SUMMARY) ═══ */}
+      {/* ═══ CLINIC STANDARDS ═══ */}
       <section className="section" style={{ background: '#fff' }}>
-        <div className="container fade-in-up">
+        <div className="container reveal">
           <div className="grid grid-2" style={{ alignItems: 'center', gap: '5rem' }}>
             <div>
               <div className="label">Sterilization & Safety</div>
@@ -124,7 +183,7 @@ export default function Home() {
               <p style={{ color: 'var(--clr-muted)', fontSize: '0.95rem', lineHeight: '1.7', marginBottom: '2.5rem' }}>
                 All reusable instruments are strictly disinfected and sterilized inside high-pressure autoclaves. Contact surfaces and dental chairs are disinfected thoroughly between appointments.
               </p>
-              <Link to="/about" className="btn btn-outline">Read About sterilization</Link>
+              <Link to="/about" className="btn btn-outline">Read About Sterilization</Link>
             </div>
             <div style={{ position: 'relative' }}>
               <div className="glass-panel" style={{ padding: '1rem', borderRadius: '32px' }}>
@@ -137,7 +196,7 @@ export default function Home() {
 
       {/* ═══ SMILE DESIGN ═══ */}
       <section className="section" style={{ background: 'var(--clr-primary)', color: '#fff' }}>
-        <div className="container">
+        <div className="container reveal">
           <div className="grid grid-2" style={{ alignItems: 'center', gap: '5rem' }}>
             <div>
               <div className="label" style={{ color: 'var(--clr-accent)' }}>Signature Dentistry</div>
@@ -148,15 +207,15 @@ export default function Home() {
               <Link to="/contact" className="btn btn-primary">Book Consultation</Link>
             </div>
             <div>
-              <img src={smileScanImg} alt="Smile Scan" style={{ borderRadius: '24px', width: '100%', boxShadow: '0 10px 40px rgba(0,0,0,0.3)' }} />
+              <img src={smileScanImg} alt="AI Smile Analysis" style={{ borderRadius: '24px', width: '100%', boxShadow: '0 10px 40px rgba(0,0,0,0.3)' }} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══ DYNAMIC TESTIMONIALS SECTION ═══ */}
+      {/* ═══ TESTIMONIALS ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container fade-in-up">
+        <div className="container reveal">
           <div className="text-center" style={{ marginBottom: '3.5rem' }}>
             <div className="label mx-auto" style={{ justifyContent: 'center' }}>Testimonials</div>
             <h2 className="h2">Praise from Our <span style={{ color: 'var(--clr-accent)' }}>Patients</span></h2>
@@ -165,11 +224,19 @@ export default function Home() {
           <div className="grid grid-2" style={{ gap: '2rem' }}>
             {content.testimonials.map((t) => (
               <div key={t.id} className="card" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                {/* Star Rating */}
+                <div style={{ marginBottom: '1rem', display: 'flex', gap: '2px' }}>
+                  {[...Array(t.rating)].map((_, i) => (
+                    <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="#FF9500" stroke="none">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  ))}
+                </div>
                 <p style={{ color: 'var(--clr-text)', fontSize: '1rem', lineHeight: '1.7', fontStyle: 'italic', marginBottom: '1.5rem' }}>
                   "{t.review}"
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--clr-accent)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--clr-accent)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1rem' }}>
                     {t.name[0]}
                   </div>
                   <div>
@@ -183,18 +250,23 @@ export default function Home() {
         </div>
       </section>
 
-      {styleElement}
+      {/* ═══ CTA BANNER ═══ */}
+      <section style={{ background: '#fff', padding: 'var(--sp-xl) 0', textAlign: 'center', borderTop: '1px solid var(--clr-border)' }}>
+        <div className="container reveal">
+          <h2 className="h2" style={{ marginBottom: 'var(--sp-sm)' }}>Ready for Your Best Smile?</h2>
+          <p className="subtitle mx-auto" style={{ marginBottom: 'var(--sp-lg)' }}>
+            Schedule a consultation today and let our team guide you to the perfect dental solution.
+          </p>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link to="/contact" className="btn btn-primary">
+              Book Appointment
+            </Link>
+            <a href="tel:+918900939496" className="btn btn-outline">
+              Call Now
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
-
-const styleElement = (
-  <style>{`
-    .link-arrow {
-      transition: transform 0.2s ease;
-    }
-    a:hover .link-arrow {
-      transform: translateX(4px);
-    }
-  `}</style>
-);

@@ -8,7 +8,7 @@ const content = {
     paragraphs: [
       "Whether you live in Sri Vijaya Puram or are visiting from another city in India; how do you filter through all the slick websites and reviews you have found to determine who is genuine and decide who will work on your teeth? Are they experienced? Are those photos and reviews genuine? These are your teeth and your decision on choosing which dental team will work on them is something you cannot afford to get wrong.",
       "Welcome to Rini Dental Care. Our aim is to cut through all of the marketing hype to provide existing and prospective patients with honest, succinct and professional advice. Also to enable them to choose the dental team that they wish to perform their procedures from a position of knowledge and understanding.",
-      "“Smile Makeovers & Full mouth rehabilitations” are our signature treatments. These treatments have not only delighted our patients but also helped us in carving our reputation as one of the best dental clinics in Andaman and Nicobar Islands.",
+      "\u201CSmile Makeovers & Full mouth rehabilitations\u201D are our signature treatments. These treatments have not only delighted our patients but also helped us in carving our reputation as one of the best dental clinics in Andaman and Nicobar Islands.",
       "The following are our core values and the reasons we believe Rini Dental Care is the Best Dental Clinic in the region."
     ],
     features: [
@@ -30,42 +30,48 @@ const content = {
       }
     ]
   },
+  stats: [
+    { value: 5000, suffix: "+", label: "Happy Patients" },
+    { value: 8, suffix: "+", label: "Years Experience" },
+    { value: 6, suffix: "", label: "Specializations" },
+    { value: 5, suffix: ".0", label: "Google Rating" }
+  ],
   services: [
     {
       id: "dental-implants",
       title: "Dental Implants",
       description: "Restore your smile and chewing strength with expert implant treatments that look and feel completely natural.",
-      image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "/service_implants.png"
     },
     {
       id: "smile-makeover",
       title: "Smile Makeover",
       description: "Smile Makeovers using cosmetic dentistry including veneers, crowns, and precise alignment for a flawless appearance.",
-      image: "https://images.unsplash.com/photo-1522845015757-50bce04d5316?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "/service_smile.png"
     },
     {
       id: "teeth-whitening",
       title: "Teeth Whitening",
       description: "Teeth discolouration is a common problem. Unveil a luminous, bright smile with our clinical-grade cosmetic whitening.",
-      image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "/service_whitening.png"
     },
     {
       id: "root-canal",
       title: "Root Canal Treatment",
       description: "Save Your Natural Tooth with Expert Care. Experience painless root canal treatment at Rini Dental Care.",
-      image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "/service_root_canal.png"
     },
     {
       id: "oral-surgery",
       title: "Dental Surgeries",
       description: "Regain your oral health, comfort, and confidence with advanced and precise surgical interventions.",
-      image: "https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "/service_surgery.png"
     },
     {
       id: "denture-care",
       title: "Denture Care Center",
       description: "Masterfully crafted dentures designed for an immaculate fit. Reclaim your confidence to speak, smile, and dine.",
-      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+      image: "/service_denture.png"
     }
   ],
   testimonials: [
@@ -74,7 +80,7 @@ const content = {
       name: "Aarav K.",
       location: "India",
       rating: 5,
-      review: "Didn’t hurt, looked good, felt good, clearly explained and professionally done. The teeth whitening treatment gave me phenomenal results. Highly recommended."
+      review: "Didn't hurt, looked good, felt good, clearly explained and professionally done. The teeth whitening treatment gave me phenomenal results. Highly recommended."
     },
     {
       id: 2,
@@ -95,7 +101,7 @@ const content = {
       name: "Sarah L.",
       location: "Australia",
       rating: 5,
-      review: "The standard of the clinic is like a first world country’s clinic. Thank you for giving me a smile that I’ve dreamed of for years."
+      review: "The standard of the clinic is like a first world country's clinic. Thank you for giving me a smile that I've dreamed of for years."
     }
   ],
   contact: {
@@ -103,10 +109,11 @@ const content = {
     address: "1st Floor, Shop No 1, Ananda Marg, School Road, beside Mitali Book Store, Thomas Colony, Junglighat, Sri Vijaya Puram, Andaman and Nicobar Islands 744103, India",
     phone: "+91 89009 39496",
     email: "appointments@rinidental.com",
+    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3907.7!2d92.7364!3d11.6683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sRini+Dental+Care!5e0!3m2!1sen!2sin!4v1",
     hours: [
       {
         days: "Monday - Saturday",
-        time: "9:00 AM – 1:00 PM, 3:30 PM – 7:00 PM"
+        time: "9:00 AM \u2013 1:00 PM, 3:30 PM \u2013 7:00 PM"
       },
       {
         days: "Sunday",

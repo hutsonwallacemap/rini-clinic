@@ -24,11 +24,11 @@ export default function Navbar() {
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-      background: scrolled ? 'rgba(255, 255, 255, 0.88)' : 'rgba(255, 255, 255, 0.7)',
+      background: scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.7)',
       backdropFilter: 'blur(20px)',
       WebkitBackdropFilter: 'blur(20px)',
       transition: 'all 0.3s ease',
-      borderBottom: '1px solid rgba(15, 23, 42, 0.08)',
+      borderBottom: scrolled ? '1px solid rgba(15, 23, 42, 0.08)' : '1px solid transparent',
       boxShadow: scrolled ? '0 4px 20px rgba(0, 0, 0, 0.05)' : 'none'
     }}>
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '70px', padding: '0 var(--sp-md)' }}>
@@ -115,7 +115,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-whatsapp"
-            style={{ textCenter: 'center', justifyContent: 'center', marginTop: '0.5rem' }}
+            style={{ textAlign: 'center', justifyContent: 'center', marginTop: '0.5rem' }}
           >
             Book via WhatsApp
           </a>

@@ -10,7 +10,6 @@ const IconUsers = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="no
 const featureIcons = [<IconShield/>, <IconHeart/>, <IconAward/>, <IconUsers/>];
 
 const clinicImg = '/assets/luxury_clinic_reception.png';
-const teamImg = 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
 export default function About() {
   useEffect(() => {
@@ -20,26 +19,29 @@ export default function About() {
   return (
     <div>
       {/* ═══ PAGE HEADER ═══ */}
-      <div className="section" style={{ background: '#111', color: '#fff', paddingTop: 'var(--sp-2xl)' }}>
-        <div className="container fade-in-up text-center" style={{ padding: 'var(--sp-lg) 0' }}>
-          <div className="label mx-auto" style={{ color: 'rgba(255,255,255,0.7)', justifyContent: 'center' }}>
+      <div className="page-header">
+        <div className="container fade-in-up">
+          <div className="label mx-auto" style={{ justifyContent: 'center' }}>
             Our Story
           </div>
-          <h1 className="h1" style={{ color: '#fff' }}>About Rini Dental Care</h1>
+          <h1 className="h1">About Rini Dental Care</h1>
+          <p className="subtitle mx-auto" style={{ marginTop: '1rem' }}>
+            Where transparency, hygiene, and clinical excellence meet world-class patient care.
+          </p>
         </div>
       </div>
 
       {/* ═══ STORY ═══ */}
       <section className="section" style={{ background: '#fff' }}>
-        <div className="container fade-in-up">
-          <div className="grid grid-2" style={{ alignItems: 'center', gap: '6rem' }}>
+        <div className="container reveal">
+          <div className="grid grid-2" style={{ alignItems: 'center', gap: '5rem' }}>
             <div>
               <div className="label">Our Mission</div>
               <h2 className="h2" style={{ marginBottom: '1.5rem' }}>
                 A Tradition of <span style={{ color: 'var(--clr-accent)' }}>Excellence</span>
               </h2>
               {content.introduction.paragraphs.map((p, i) => (
-                <p key={i} className="subtitle" style={{ marginBottom: '1.25rem', fontSize: '1rem', lineHeight: '1.8' }}>{p}</p>
+                <p key={i} className="subtitle" style={{ marginBottom: '1.25rem', fontSize: '1rem', lineHeight: '1.8', maxWidth: 'none' }}>{p}</p>
               ))}
             </div>
             <div style={{ position: 'relative' }}>
@@ -53,7 +55,7 @@ export default function About() {
 
       {/* ═══ VALUES ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container fade-in-up">
+        <div className="container reveal">
           <div className="text-center" style={{ marginBottom: '4rem' }}>
             <div className="label mx-auto" style={{ justifyContent: 'center' }}>Our Values</div>
             <h2 className="h2">Why Patients <span style={{ color: 'var(--clr-accent)' }}>Choose Us</span></h2>
@@ -70,6 +72,28 @@ export default function About() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ CTA ═══ */}
+      <section style={{
+        background: 'var(--clr-primary)',
+        padding: 'var(--sp-xl) 0',
+        textAlign: 'center'
+      }}>
+        <div className="container reveal">
+          <h2 className="h2" style={{ color: '#fff', marginBottom: 'var(--sp-sm)' }}>Experience the Difference</h2>
+          <p className="subtitle mx-auto" style={{ color: 'rgba(255,255,255,0.7)', marginBottom: 'var(--sp-lg)' }}>
+            Visit Rini Dental Care and see why patients trust us with their most important asset — their smile.
+          </p>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link to="/contact" className="btn btn-primary">
+              Book Consultation
+            </Link>
+            <a href="tel:+918900939496" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
+              Call Us
+            </a>
           </div>
         </div>
       </section>

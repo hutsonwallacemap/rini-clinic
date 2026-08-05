@@ -16,10 +16,10 @@
   --clr-primary: #0F172A;
   --clr-primary-light: #1E293B;
 
-  --clr-accent: #007AFF; /* Apple Blue */
+  --clr-accent: #007AFF;
   --clr-accent-glow: rgba(0, 122, 255, 0.35);
   --clr-accent-dark: #005bb5;
-  --clr-orange: #FF9500; /* Vivid Orange for Click Highlights */
+  --clr-orange: #FF9500;
   
   --clr-border: rgba(15, 23, 42, 0.08);
   --clr-border-glass: rgba(255, 255, 255, 0.4);
@@ -66,13 +66,17 @@ a { text-decoration: none; color: inherit; }
 button { font-family: inherit; }
 
 /* ═══════════════════════════════════════════════════════════════════
-   CLICK FEEDBACK ANIMATIONS & ORANGE HIGHLIGHTS
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════ */
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   CLICK FEEDBACK
    ═══════════════════════════════════════════════════════════════════ */
 a:active, button:active, .btn:active, .card:active {
   transform: scale(0.97) !important;
-  color: var(--clr-orange) !important;
-  box-shadow: 0 0 0 4px rgba(255, 149, 0, 0.4) !important;
-  transition: transform 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -122,6 +126,31 @@ a:active, button:active, .btn:active, .card:active {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
+   PAGE HEADER — Reusable dark header for inner pages
+   ═══════════════════════════════════════════════════════════════════ */
+.page-header {
+  background: var(--clr-primary);
+  color: #fff;
+  padding-top: var(--sp-2xl);
+  padding-bottom: var(--sp-lg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,122,255,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.page-header .label { color: rgba(255,255,255,0.6); }
+.page-header .h1 { color: #fff; }
+.page-header .subtitle { color: rgba(255,255,255,0.7); }
+
+/* ═══════════════════════════════════════════════════════════════════
    GLASSMORPHISM & CARDS
    ═══════════════════════════════════════════════════════════════════ */
 .glass-panel {
@@ -149,6 +178,23 @@ a:active, button:active, .btn:active, .card:active {
   border-color: rgba(0, 122, 255, 0.25);
 }
 
+/* Card image zoom on hover */
+.card-img-wrap {
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin: calc(var(--sp-md) * -1) calc(var(--sp-md) * -1) var(--sp-sm) calc(var(--sp-md) * -1);
+}
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 0;
+}
+.card:hover .card-img-wrap img {
+  transform: scale(1.08);
+}
+
 .feature-icon {
   width: 52px; height: 52px;
   border-radius: 50%;
@@ -172,6 +218,7 @@ a:active, button:active, .btn:active, .card:active {
   font-size: 0.95rem; font-weight: 600;
   border-radius: var(--radius-full);
   border: none;
+  cursor: pointer;
   transition: var(--transition);
   position: relative; overflow: hidden;
 }
@@ -189,13 +236,36 @@ a:active, button:active, .btn:active, .card:active {
 .btn-call:hover { background: var(--clr-primary-light); transform: translateY(-2px); }
 
 /* ═══════════════════════════════════════════════════════════════════
+   FORM INPUTS
+   ═══════════════════════════════════════════════════════════════════ */
+.form-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--clr-border);
+  background: #FAFAFC;
+  color: var(--clr-heading);
+  font-size: 0.95rem;
+  font-family: var(--ff-body);
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-input:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+.form-input::placeholder {
+  color: var(--clr-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
    FLOATING ACTION BUTTONS
    ═══════════════════════════════════════════════════════════════════ */
 .fab-group {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  z-index: 1000;
+  z-index: 900;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -219,6 +289,21 @@ a:active, button:active, .btn:active, .card:active {
 .fab-whatsapp { background: #25D366; box-shadow: 0 4px 16px rgba(37,211,102,.4); }
 .fab-call { background: var(--clr-accent); box-shadow: 0 4px 16px rgba(0,122,255,.4); }
 
+/* Pulse animation for WhatsApp FAB */
+.fab-whatsapp::after {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: #25D366;
+  animation: fabPulse 2s ease-in-out infinite;
+  z-index: -1;
+}
+@keyframes fabPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.5); opacity: 0; }
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    HERO SECTION
    ═══════════════════════════════════════════════════════════════════ */
@@ -235,11 +320,43 @@ a:active, button:active, .btn:active, .card:active {
   position: relative;
   z-index: 10;
 }
-.hero-bg-layer {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  z-index: 1;
-  pointer-events: none;
+
+/* ═══════════════════════════════════════════════════════════════════
+   STATS COUNTER
+   ═══════════════════════════════════════════════════════════════════ */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding: var(--sp-lg) 0;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-value {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--clr-accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--clr-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FOOTER LINK HOVER
+   ═══════════════════════════════════════════════════════════════════ */
+footer a {
+  transition: color 0.25s ease !important;
+}
+footer a:hover {
+  color: #fff !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -263,6 +380,26 @@ a:active, button:active, .btn:active, .card:active {
 }
 .floating { animation: float 6s ease-in-out infinite; }
 
+/* Scroll reveal — starts hidden, revealed by IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Arrow icon animation */
+.link-arrow {
+  transition: transform 0.2s ease;
+}
+a:hover .link-arrow,
+button:hover .link-arrow {
+  transform: translateX(4px);
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    RESPONSIVE & MOBILE DESIGN
    ═══════════════════════════════════════════════════════════════════ */
@@ -275,4 +412,6 @@ a:active, button:active, .btn:active, .card:active {
   .h2 { font-size: 1.85rem; }
   .hero { min-height: auto; padding: 6rem 0 3rem 0; }
   .fab-group { bottom: 16px; right: 16px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .page-header { padding-top: 6rem; padding-bottom: 2rem; }
 }

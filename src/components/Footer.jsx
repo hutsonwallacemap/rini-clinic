@@ -12,16 +12,16 @@ export default function Footer() {
           <div>
             <div style={{ fontFamily: 'var(--ff-heading)', fontSize: '1.25rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '.25rem' }}>RINI DENTAL CARE</div>
             <div style={{ fontSize: '.65rem', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--clr-accent)', fontWeight: 700, marginBottom: '1rem' }}>Premium Care</div>
-            <p style={{ color: '#94A3B8', fontSize: '.9rem', lineHeight: 1.6 }}>
+            <p style={{ color: '#94A3B8', fontSize: '.9rem', lineHeight: 1.7 }}>
               Your trusted partner for world-class dental care in the Andaman & Nicobar Islands.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 style={{ fontSize: '.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--clr-accent)', marginBottom: '1rem' }}>Quick Links</h4>
+            <h4 style={{ fontSize: '.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--clr-accent)', marginBottom: '1.25rem' }}>Quick Links</h4>
             {['/', '/about', '/services', '/contact'].map((p, i) => (
-              <Link key={p} to={p} style={{ display: 'block', color: '#94A3B8', fontSize: '.9rem', marginBottom: '.5rem', transition: 'color .2s' }}>
+              <Link key={p} to={p} style={{ display: 'block', color: '#94A3B8', fontSize: '.9rem', marginBottom: '.65rem' }}>
                 {['Home', 'About Us', 'Treatments', 'Contact'][i]}
               </Link>
             ))}
@@ -29,9 +29,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 style={{ fontSize: '.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--clr-accent)', marginBottom: '1rem' }}>Services</h4>
+            <h4 style={{ fontSize: '.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--clr-accent)', marginBottom: '1.25rem' }}>Services</h4>
             {content.services.map(s => (
-              <Link key={s.id} to="/services" style={{ display: 'block', color: '#94A3B8', fontSize: '.9rem', marginBottom: '.5rem' }}>
+              <Link key={s.id} to="/services" style={{ display: 'block', color: '#94A3B8', fontSize: '.9rem', marginBottom: '.65rem' }}>
                 {s.title}
               </Link>
             ))}
@@ -39,8 +39,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 style={{ fontSize: '.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--clr-accent)', marginBottom: '1rem' }}>Contact</h4>
-            <p style={{ color: '#94A3B8', fontSize: '.88rem', lineHeight: 1.6, marginBottom: '0.5rem' }}>
+            <h4 style={{ fontSize: '.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--clr-accent)', marginBottom: '1.25rem' }}>Contact</h4>
+            <p style={{ color: '#94A3B8', fontSize: '.88rem', lineHeight: 1.7, marginBottom: '0.75rem' }}>
               {c.address}
             </p>
             <p style={{ marginBottom: '0.5rem' }}>

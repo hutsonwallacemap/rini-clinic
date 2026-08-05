@@ -8,7 +8,7 @@ export default function Contact() {
   const c = content.contact;
 
   useEffect(() => {
-    document.title = "Contact Us | Rini Dental Care";
+    document.title = "Contact Us | Rini Dental Care | Book Appointment";
   }, []);
 
   const handleWhatsApp = (e) => {
@@ -20,18 +20,21 @@ export default function Contact() {
   return (
     <div>
       {/* ═══ PAGE HEADER ═══ */}
-      <div className="section" style={{ background: 'var(--clr-primary)', color: '#fff', paddingTop: '6rem' }}>
-        <div className="container fade-in-up text-center" style={{ padding: 'var(--sp-md) 0' }}>
-          <div className="label mx-auto" style={{ color: 'var(--clr-accent)', justifyContent: 'center' }}>
+      <div className="page-header">
+        <div className="container fade-in-up">
+          <div className="label mx-auto" style={{ justifyContent: 'center' }}>
             Get in Touch
           </div>
-          <h1 className="h1" style={{ color: '#fff' }}>Contact Us</h1>
+          <h1 className="h1">Contact Us</h1>
+          <p className="subtitle mx-auto" style={{ marginTop: '1rem' }}>
+            We're here to help you achieve the perfect smile. Reach out to book your appointment.
+          </p>
         </div>
       </div>
 
       {/* ═══ CONTACT GRID ═══ */}
       <section className="section" style={{ background: 'var(--clr-bg)' }}>
-        <div className="container fade-in-up">
+        <div className="container reveal">
           <div className="grid grid-2" style={{ gap: '4rem', alignItems: 'flex-start' }}>
             {/* Left — Info */}
             <div>
@@ -47,7 +50,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 style={{ fontWeight: 600, color: 'var(--clr-heading)', marginBottom: '0.25rem' }}>Address</h4>
-                    <p style={{ color: 'var(--clr-muted)', fontSize: '0.95rem' }}>{c.address}</p>
+                    <p style={{ color: 'var(--clr-muted)', fontSize: '0.95rem', lineHeight: 1.6 }}>{c.address}</p>
                   </div>
                 </div>
                 
@@ -76,14 +79,23 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Clinic Image */}
-              <div style={{ borderRadius: '24px', overflow: 'hidden', height: '260px' }}>
-                <img src={clinicImg} alt="Clinic Interior" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              {/* Google Maps Embed */}
+              <div style={{ borderRadius: '24px', overflow: 'hidden', height: '280px', boxShadow: 'var(--shadow-md)' }}>
+                <iframe
+                  title="Rini Dental Care Location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3907.0!2d92.7364!3d11.6683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x308f6b3ed3a5e9c3%3A0x5da12b3dbe62c8e7!2sRini%20Dental%20Care!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
               </div>
             </div>
 
             {/* Right — WhatsApp Form */}
-            <div className="glass-panel" style={{ padding: '2.5rem', background: '#FFFFFF' }}>
+            <div className="glass-panel" style={{ padding: '2.5rem', background: '#FFFFFF', position: 'sticky', top: '90px' }}>
               <div style={{ marginBottom: '1.75rem' }}>
                 <h3 className="h3" style={{ marginBottom: '0.5rem', color: 'var(--clr-heading)' }}>Book a Consultation</h3>
                 <p style={{ color: 'var(--clr-muted)', fontSize: '0.95rem' }}>Fill out the form below to connect instantly via WhatsApp.</p>
@@ -93,22 +105,23 @@ export default function Contact() {
                 <div>
                   <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: 600, fontSize: '0.88rem', color: 'var(--clr-heading)' }}>Full Name</label>
                   <input type="text" placeholder="Enter your full name" value={form.name} onChange={e => setForm({...form, name: e.target.value})} required 
-                    style={{ width: '100%', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--clr-border)', background: '#FAFAFC', color: 'var(--clr-heading)', fontSize: '0.95rem', outline: 'none' }} />
+                    className="form-input" />
                 </div>
                 <div>
                   <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: 600, fontSize: '0.88rem', color: 'var(--clr-heading)' }}>Phone Number</label>
                   <input type="tel" placeholder="+91 XXXXX XXXXX" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} required 
-                    style={{ width: '100%', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--clr-border)', background: '#FAFAFC', color: 'var(--clr-heading)', fontSize: '0.95rem', outline: 'none' }} />
+                    className="form-input" />
                 </div>
                 <div>
                   <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: 600, fontSize: '0.88rem', color: 'var(--clr-heading)' }}>Select Treatment</label>
                   <select value={form.service} onChange={e => setForm({...form, service: e.target.value})} required 
-                    style={{ width: '100%', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid var(--clr-border)', background: '#FAFAFC', color: 'var(--clr-heading)', fontSize: '0.95rem', outline: 'none' }}>
+                    className="form-input">
                     <option value="">Choose a treatment…</option>
                     {content.services.map((s, i) => <option key={i} value={s.title}>{s.title}</option>)}
                   </select>
                 </div>
                 <button type="submit" className="btn btn-whatsapp" style={{ width: '100%', marginTop: '0.5rem', padding: '1rem' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ marginRight: '0.5rem' }}><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.102.824zM20.056 3.931C17.913 1.787 15.064.604 12.036.604 5.76.604.656 5.706.654 11.982c0 2.005.522 3.962 1.516 5.69L.085 24l6.49-1.703c1.668.903 3.535 1.381 5.456 1.383h.005c6.273 0 11.378-5.105 11.38-11.382 0-3.04-1.184-5.897-3.36-8.051z"/></svg>
                   Confirm on WhatsApp
                 </button>
               </form>
