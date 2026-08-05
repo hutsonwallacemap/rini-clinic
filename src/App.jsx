@@ -17,8 +17,10 @@ function ScrollToTop() {
   return null;
 }
 
-/* Global scroll-reveal observer */
+/* Global scroll-reveal observer — re-runs on every route change */
 function RevealObserver() {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -32,11 +34,17 @@ function RevealObserver() {
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
 
-    const els = document.querySelectorAll('.reveal');
-    els.forEach((el) => observer.observe(el));
+    /* Wait one frame for the new page to render its DOM */
+    const raf = requestAnimationFrame(() => {
+      const els = document.querySelectorAll('.reveal:not(.visible)');
+      els.forEach((el) => observer.observe(el));
+    });
 
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
+  }, [pathname]);
 
   return null;
 }
