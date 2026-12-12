@@ -1,21 +1,11 @@
-# Rini Dental Care
+# Harbourline Dental Clinic (demo website)
 
-> A premium luxury dental clinic website designed for high-end client experiences and automated patient scheduling.
+> Demo website for a family dental clinic at Middle Point, Sri Vijaya Puram (Port Blair), Andaman & Nicobar Islands. The clinic, doctors, prices and reviews are sample content.
 
-## Core Capabilities
-- **Anatomy Explorer**: Interactive 3D visualization showing Enamel and Dentin layer composition.
-- **Treatment Catalog**: Comprehensive details on implants, veneers, smile makeovers, teeth whitening, root canals, oral surgery, and denture care.
-- **WhatsApp Appointment Booking**: Structured form-based template generating custom WhatsApp deep links for booking confirmation.
-- **Local AI Integrations**: Compatible with local Open WebUI, Ollama, Dify, LangChain workflows, and RAG document parsing.
-
-## Directory Structure
-- [Homepage](/) - Core presentation, 3D anatomical explorer, clinical value details, and interior showcase.
-- [Treatments](/services) - Full services breakdown and customized query triggers.
-- [About Us](/about) - Philosophy, sterilization protocols, and material transparency standards.
-- [Contact Info](/contact) - Interactive address, clinic timing, phone lines, and appointment dispatch form.
-
-## Primary Endpoints & Navigation
-- `/` - Landing experience containing R3F Canvas showing tooth geometry.
-- `/services` - Detailed treatment grids with direct WhatsApp deep linking.
-- `/about` - Medical team guidelines and hygiene autoclave specifications.
-- `/contact` - Immediate dialing actions and instant WhatsApp message generator.
+## Pages
+- [Home](/) - Overview, starting prices, first-visit steps, reviews
+- [About us](/about) - Dentists, qualifications, how the clinic works
+- [Treatments](/treatments) - Treatments with starting prices, duration and visits
+- [Gallery](/gallery) - Photos of the clinic
+- [FAQ](/faq) - Fees, payment, insurance, parking
+- [Contact](/contact) - Address, opening hours, map, WhatsApp appointment form

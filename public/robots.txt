@@ -23,4 +23,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Sitemaps
-Sitemap: https://rinidental.com/sitemap.xml
+# Add a Sitemap line here once the site has its own domain.
